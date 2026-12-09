@@ -1,5 +1,9 @@
 # Add new items at the top and increase the index by one.
 # Dates use the YYYY-MM-DD format; HTML is supported in the content field.
+- date: "2026-12-08"
+  index: 16
+  content: 'My first-author paper titled <i>Artificial Intelligence–Capable Employees, Operational Efficiency, and Innovation Quality: An Information Processing Perspective</i>, co-authored with Tianyu Hou, Juan Li, and Zhiying Liu, has been accepted for publication in <strong>International Journal of Operations &amp; Production Management</strong>.'
+
 - date: "2026-11-28"
   index: 15
   content: 'My co-authored paper titled <i>From Shadow to Spotlight: How Technological, Geographical, and Market Overlaps with Leading Firms Influence Non-Leading Firms’ Innovation</i>, with Lei Gong, Zhiying Liu, and Ziyu Zhou, has been accepted for publication in <strong>Technology Analysis &amp; Strategic Management</strong>.'

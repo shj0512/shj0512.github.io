@@ -2,17 +2,17 @@
 # Dates use the YYYY-MM-DD format; HTML is supported in the content field.
 - date: "2026-12-08"
   index: 16
-  headline: 'Our paper on AI-capable employees and innovation quality was accepted by <strong><em>International Journal of Operations &amp; Production Management</em></strong>.'
+  headline: '<strong><em>International Journal of Operations &amp; Production Management</em></strong> accepted our paper on AI-capable employees.'
   content: 'My first-author paper titled <i>Artificial Intelligence–Capable Employees, Operational Efficiency, and Innovation Quality: An Information Processing Perspective</i>, co-authored with Tianyu HOU, Juan LI, and Zhiying LIU, has been accepted for publication in <strong><em>International Journal of Operations &amp; Production Management</em></strong>.'
 
 - date: "2026-11-28"
   index: 15
-  headline: 'Our study of innovation in non-leading firms was accepted by <strong><em>Technology Analysis &amp; Strategic Management</em></strong>.'
+  headline: '<strong><em>Technology Analysis &amp; Strategic Management</em></strong> accepted our study of innovation in non-leading firms.'
   content: 'My first-author paper titled <i>From Shadow to Spotlight: How Technological, Geographical, and Market Overlaps with Leading Firms Influence Non-Leading Firms’ Innovation</i>, with Lei GONG, Zhiying LIU, and Ziyu ZHOU, has been accepted for publication in <strong><em>Technology Analysis &amp; Strategic Management</em></strong>.'
 
 - date: "2026-11-10"
   index: 14
-  headline: 'Our case study of academic entrepreneurship in quantum technology was accepted by <strong lang="zh-Hans"><em>《管理案例研究与评论》</em></strong>.'
+  headline: '<strong lang="zh-Hans"><em>《管理案例研究与评论》</em></strong> accepted our case study of academic entrepreneurship in quantum technology.'
   content: 'Our co-authored paper titled <i>围绕创新链布局产业链的学术创业路径及机制——基于量子技术企业的多案例研究</i> has been accepted for publication in <strong><em>《管理案例研究与评论》</em></strong>! '
 
 - date: "2026-10-23"

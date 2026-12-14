@@ -9,10 +9,10 @@
     </h2>
 
     {% for item in outputs limit:include.limit %}
-    <article class="research-output{% if item.cover %} with-figure{% endif %}{% unless forloop.last %} border-bottom{% endunless %}">
+    <article{% if item.anchor %} id="{{ item.anchor | escape }}"{% endif %} class="research-output{% if item.cover %} with-figure{% endif %}{% unless forloop.last %} border-bottom{% endunless %}">
         {% if item.cover %}
         <a class="research-figure" href="{{ item.cover | relative_url }}">
-            <img src="{{ item.cover | relative_url }}" alt="View figure for {{ item.title | escape }}" class="research-output-cover rounded" loading="lazy" decoding="async">
+            <img src="{{ item.cover | relative_url }}" alt="{% if item.cover_alt %}{{ item.cover_alt | escape }}{% else %}View figure for {{ item.title | escape }}{% endif %}" class="research-output-cover rounded" loading="lazy" decoding="async">
         </a>
         {% endif %}
         <div class="research-copy">

@@ -9,31 +9,46 @@
     </h2>
 
     {% for item in outputs limit:include.limit %}
-    <article class="research-output {% unless forloop.last %}border-bottom{% endunless %}">
-        <div class="row no-gutters align-items-center">
-            {% if item.cover %}
-            <div class="col-md-3 p-3">
-                <a class="research-figure" href="{{ item.cover | relative_url }}">
-                    <img src="{{ item.cover | relative_url }}" alt="View figure for {{ item.title | escape }}" class="research-output-cover rounded" loading="lazy" decoding="async">
-                </a>
+    <article class="research-output{% if item.cover %} with-figure{% endif %}{% unless forloop.last %} border-bottom{% endunless %}">
+        {% if item.cover %}
+        <a class="research-figure" href="{{ item.cover | relative_url }}">
+            <img src="{{ item.cover | relative_url }}" alt="View figure for {{ item.title | escape }}" class="research-output-cover rounded" loading="lazy" decoding="async">
+        </a>
+        {% endif %}
+        <div class="research-copy">
+            <h3{% if item.lang %} lang="{{ item.lang | escape }}"{% endif %}>{{ item.title | escape }}</h3>
+            <p class="research-authors"{% if item.lang %} lang="{{ item.lang | escape }}"{% endif %}>
+                {%- for author in item.authors -%}
+                    {%- assign name = author | remove: '*' | strip -%}
+                    {%- unless forloop.first -%}{% if item.lang == 'zh-Hans' %}，{% else %}, {% endif %}{%- endunless -%}
+                    <span class="research-author">
+                    {%- if name == site.data.profile.primary_name or name == site.data.profile.secondary_name -%}
+                        <strong>{{ name | escape }}</strong>
+                    {%- else -%}
+                        {{ name | escape }}
+                    {%- endif -%}
+                    {%- if author contains '*' -%}<sup title="Corresponding author"><span aria-hidden="true">*</span><span class="sr-only" lang="en"> (corresponding author)</span></sup>{%- endif -%}
+                    </span>
+                {%- endfor -%}
+            </p>
+            {% if item.venue or item.year %}
+            <p class="research-venue">
+                {%- if item.venue -%}<strong{% if item.lang %} lang="{{ item.lang | escape }}"{% endif %}><em>{{ item.venue | escape }}</em></strong>{%- endif -%}
+                {%- if item.year -%}{% if item.venue %}, {% endif %}{{ item.year }}{% endif %}{% if item.volume %}, {{ item.volume }}{% if item.issue %}({{ item.issue }}){% endif %}{% endif %}{% if item.pages %}, {{ item.pages }}{% endif %}.
+            </p>
+            {% endif %}
+            {% if item.abs or item.indexes or item.links %}
+            <div class="research-output-links">
+                {% if item.abs %}
+                <span class="journal-tag" title="Academic Journal Guide {{ site.data.research_outputs.ajg_year }}">ABS {{ item.abs }}<span class="sr-only"> (AJG {{ site.data.research_outputs.ajg_year }})</span></span>
+                {% endif %}
+                {% if item.jif %}
+                <span class="journal-tag" title="{{ site.data.research_outputs.jif_year }} Journal Impact Factor">IF {{ item.jif }}<span class="sr-only"> ({{ site.data.research_outputs.jif_year }})</span></span>
+                {% endif %}
+                {% for index in item.indexes %}<span lang="zh-Hans" class="journal-tag">{{ index | escape }}</span>{% endfor %}
+                {% for link in item.links %}{% if link[1] %}<a href="{{ link[1] | escape }}" aria-label="{{ link[0] | escape }} — {{ item.title | escape }}" target="_blank" rel="noopener noreferrer">{{ link[0] }} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% endif %}{% endfor %}
             </div>
             {% endif %}
-            <div class="{% if item.cover %}col-md-9 pl-md-0{% else %}col-12{% endif %} p-3">
-                <h3 class="h5 mt-0 mb-2"{% if item.lang %} lang="{{ item.lang | escape }}"{% endif %}>{{ item.title | replace: ' ', ' ' | escape }}</h3>
-                <p class="mt-0 mb-1 small text-body">{{ item.authors }}</p>
-                {% if item.venue or item.year or item.status %}
-                <p class="mt-0 mb-0 small text-muted">
-                    {% if item.venue %}<i>{{ item.venue | replace: ' ', ' ' }}</i>{% endif %}{% if item.year %}{% if item.venue %}, {% endif %}{{ item.year }}{% endif %}{% if item.volume %}, {{ item.volume }}{% if item.issue %}({{ item.issue }}){% endif %}{% endif %}{% if item.pages %}: {{ item.pages }}{% endif %}{% if item.venue or item.year %}.{% endif %}
-                    {% if item.badge %}<span class="badge badge-pill badge-publication badge-success">{{ item.badge }}</span>{% endif %}
-                    {% if item.status %}<span class="text-dark"><strong>Status:</strong> {{ item.status }}</span>{% endif %}
-                </p>
-                {% endif %}
-                {% if item.links %}
-                <p class="research-output-links small mt-1 mb-0">
-                    {% for link in item.links %}{% if link[1] %}<a href="{{ link[1] | escape }}" aria-label="{{ link[0] | escape }} — {{ item.title | escape }}" target="_blank" rel="noopener noreferrer">{{ link[0] }} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% endif %}{% endfor %}
-                </p>
-                {% endif %}
-            </div>
         </div>
     </article>
     {% endfor %}

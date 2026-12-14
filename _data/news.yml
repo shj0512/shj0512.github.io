@@ -2,15 +2,18 @@
 # Dates use the YYYY-MM-DD format; HTML is supported in the content field.
 - date: "2026-12-08"
   index: 16
-  content: 'My first-author paper titled <i>Artificial Intelligence–Capable Employees, Operational Efficiency, and Innovation Quality: An Information Processing Perspective</i>, co-authored with Tianyu Hou, Juan Li, and Zhiying Liu, has been accepted for publication in <strong>International Journal of Operations &amp; Production Management</strong>.'
+  headline: 'Our paper on AI-capable employees and innovation quality was accepted by <strong><em>International Journal of Operations &amp; Production Management</em></strong>.'
+  content: 'My first-author paper titled <i>Artificial Intelligence–Capable Employees, Operational Efficiency, and Innovation Quality: An Information Processing Perspective</i>, co-authored with Tianyu HOU, Juan LI, and Zhiying LIU, has been accepted for publication in <strong><em>International Journal of Operations &amp; Production Management</em></strong>.'
 
 - date: "2026-11-28"
   index: 15
-  content: 'My first-author paper titled <i>From Shadow to Spotlight: How Technological, Geographical, and Market Overlaps with Leading Firms Influence Non-Leading Firms’ Innovation</i>, with Lei Gong, Zhiying Liu, and Ziyu Zhou, has been accepted for publication in <strong>Technology Analysis &amp; Strategic Management</strong>.'
+  headline: 'Our study of innovation in non-leading firms was accepted by <strong><em>Technology Analysis &amp; Strategic Management</em></strong>.'
+  content: 'My first-author paper titled <i>From Shadow to Spotlight: How Technological, Geographical, and Market Overlaps with Leading Firms Influence Non-Leading Firms’ Innovation</i>, with Lei GONG, Zhiying LIU, and Ziyu ZHOU, has been accepted for publication in <strong><em>Technology Analysis &amp; Strategic Management</em></strong>.'
 
 - date: "2026-11-10"
   index: 14
-  content: 'Our co-authored paper titled <i>围绕创新链布局产业链的学术创业路径及机制——基于量子技术企业的多案例研究</i> has been accepted for publication in <strong>《管理案例研究与评论》</strong>! '
+  headline: 'Our case study of academic entrepreneurship in quantum technology was accepted by <strong lang="zh-Hans"><em>《管理案例研究与评论》</em></strong>.'
+  content: 'Our co-authored paper titled <i>围绕创新链布局产业链的学术创业路径及机制——基于量子技术企业的多案例研究</i> has been accepted for publication in <strong><em>《管理案例研究与评论》</em></strong>! '
 
 - date: "2026-10-23"
   index: 13
@@ -22,11 +25,11 @@
 
 - date: "2026-08-24"
   index: 11
-  content: My first-author paper titled <i>Decoding the Capability–Opportunity Nexus: Causal Recipes for Technological Innovation</i> has been accepted for publication in <strong>Asia Pacific Journal of Management</strong>.
+  content: 'My first-author paper titled <i>Decoding the Capability–Opportunity Nexus: Causal Recipes for Technological Innovation</i> has been accepted for publication in <strong><em>Asia Pacific Journal of Management</em></strong>.'
 
 - date: "2026-07-16"
   index: 10
-  content: 'One co-author paper titled <i>面向未来产业的技术预测分析——理论、方法与实践路径</i> has been accepted for publication in <strong>《技术经济》</strong>.'
+  content: 'One co-author paper titled <i>面向未来产业的技术预测分析——理论、方法与实践路径</i> has been accepted for publication in <strong><em>《技术经济》</em></strong>.'
 
 - date: "2026-06-24"
   index: 9
@@ -38,15 +41,15 @@
 
 - date: "2026-04-04"
   index: 7
-  content: 'My first-author paper titled <i>Reconstructing Resources for Breakthrough Innovation: The Role of Divestiture–Acquisition Configurations Under Windows of Opportunity</i> has been accepted for publication in <strong>IEEE Transactions on Engineering Management</strong>.'
+  content: 'My first-author paper titled <i>Reconstructing Resources for Breakthrough Innovation: The Role of Divestiture–Acquisition Configurations Under Windows of Opportunity</i> has been accepted for publication in <strong><em>IEEE Transactions on Engineering Management</em></strong>.'
 
 - date: "2026-03-01"
   index: 6
-  content: 'One co-author paper titled <i>动态能力视角下企业工艺创新路径——华恒生物的探索性案例研究</i> was published in <strong>《管理学报》</strong>.'
+  content: 'One co-author paper titled <i>动态能力视角下企业工艺创新路径——华恒生物的探索性案例研究</i> was published in <strong><em>《管理学报》</em></strong>.'
 
 - date: "2025-06-24"
   index: 5
-  content: 'One co-author paper titled <i>关键核心技术识别：流程框架构建与未来研究展望</i> was published in <strong>《华东经济管理》</strong>.'
+  content: 'One co-author paper titled <i>关键核心技术识别：流程框架构建与未来研究展望</i> was published in <strong><em>《华东经济管理》</em></strong>.'
 
 - date: "2025-06-13"
   index: 4

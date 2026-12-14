@@ -1,18 +1,28 @@
 {% assign all_news = site.data.news | sort: "date" | reverse %}
-{% assign more_count = all_news.size | minus: include.limit %}
-<section class="my-3 bg-white shadow-sm rounded-xl">
+<section class="news-section my-3 bg-white shadow-sm rounded-xl">
     <h2 class="section-title"><i class="fas fa-rss" aria-hidden="true"></i> News</h2>
-    <div class="news-list">
-        {% for item in all_news %}
-        {% if forloop.index0 == include.limit %}
-        <details>
-            <summary>More news ({{ more_count }})</summary>
-        {% endif %}
-        <div class="news-item">
-            <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.display_date | default: '' }}{% unless item.display_date %}{{ item.date | date: "%b %d" }}{% endunless %}, {{ item.date | date: "%Y" }}</time>
-            <div>{{ item.content }}</div>
+    {% if all_news.size > include.limit %}
+    <details class="news-archive">
+        <summary><span class="news-expand">All news ({{ all_news.size }})</span><span class="news-collapse">Latest only</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+        <div class="news-list">
+            {% for item in all_news %}
+                {% assign year = item.date | date: "%Y" %}
+                {% if year != previous_year %}<h3>{{ year }}</h3>{% endif %}
+                {% assign previous_year = year %}
+                <div class="news-item">
+                    <div>{{ item.content }}</div>
+                    <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if item.display_date %}{{ item.display_date }}{% else %}{{ item.date | date: "%b %d" }}{% endif %}</time>
+                </div>
+            {% endfor %}
         </div>
-        {% if forloop.last and more_count > 0 %}</details>{% endif %}
+    </details>
+    {% endif %}
+    <div class="news-list news-latest">
+        {% for item in all_news limit:include.limit %}
+        <div class="news-item">
+            <div>{{ item.headline | default: item.content }}</div>
+            <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% if item.display_date %}{{ item.display_date }}{% else %}{{ item.date | date: "%b %d" }}{% endif %}, {{ item.date | date: "%Y" }}</time>
+        </div>
         {% endfor %}
     </div>
 </section>

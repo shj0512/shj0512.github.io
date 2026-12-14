@@ -6,7 +6,7 @@
     --accent: #0c5b88;
     --tint: #e8f2f8;
     --line: #dce4ea;
-    --space: clamp(1rem, 2.5vw, 1.6rem);
+    --space: clamp(.95rem, 1.55vw, 1.35rem);
 }
 
 body {
@@ -14,6 +14,12 @@ body {
     line-height: 1.6;
     color: #283845;
     overflow-wrap: anywhere;
+}
+
+/* Use the same fluid bounds for the masthead, body and footer. */
+.container-lg {
+    max-width: 96rem;
+    padding-inline: clamp(.875rem, 3.5vw, 3.25rem);
 }
 
 body.bg-light { background: #f3f6f8 !important; }
@@ -163,11 +169,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .profile-links-full a { padding-inline: .5rem; }
 .email-text { font-size: .925rem; max-width: 100%; }
 
-.text-profile-bio { line-height: 1.72; font-size: 1.035rem; max-width: 82ch; }
+.text-profile-bio { line-height: 1.65; font-size: 1.035rem; max-width: 108ch; }
 .text-profile-bio p:last-child { margin-bottom: 0; }
 
 @media (min-width: 48rem) {
-    .home-layout { grid-template-columns: clamp(15rem, 24vw, 17rem) minmax(0, 1fr); gap: var(--space); }
+    .home-layout { grid-template-columns: clamp(15rem, 20vw, 18rem) minmax(0, 1fr); gap: var(--space); }
     .profile-card { padding: 1.125rem; }
 }
 
@@ -188,8 +194,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     align-items: center;
     flex-wrap: wrap;
     gap: .55rem;
-    min-height: 3.8rem;
-    padding: .5rem var(--space);
+    min-height: 3.125rem;
+    padding: .2rem var(--space);
     margin: 0;
     border-bottom: 1px solid var(--line);
     font-size: 1.2rem;
@@ -198,26 +204,50 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .section-title > i { color: var(--accent); font-size: .95rem; }
 .section-title a { margin-left: auto; font-size: .95rem; }
 
-.news-list { padding-inline: var(--space); }
+/* Keep the disclosure in the heading and the dates on a shared axis. */
+.news-section { position: relative; }
+.news-section .section-title { padding-right: 8.5rem; }
+.news-archive summary {
+    position: absolute;
+    top: .2rem;
+    right: var(--space);
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: .5rem;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: .925rem;
+    font-weight: 700;
+    list-style: none;
+}
+.news-archive summary::-webkit-details-marker { display: none; }
+.news-archive summary:hover { text-decoration: underline; }
+.news-archive i.fa-chevron-down { font-size: .77em; }
+.news-archive[open] i.fa-chevron-down { transform: rotate(180deg); }
+.news-archive:not([open]) .news-collapse,
+.news-archive[open] .news-expand,
+.news-archive[open] + .news-latest { display: none; }
+.news-list { padding: .45rem var(--space) .6rem; }
+.news-list h3 { margin: .4rem 0 .15rem; font-size: 1rem; color: var(--accent); }
+.news-list h3:not(:first-child) { border-top: 1px solid var(--line); padding-top: .8rem; }
 .news-item {
     display: grid;
-    grid-template-columns: 6.3rem minmax(0, 1fr);
-    gap: .25rem .8rem;
-    font-size: .975rem;
-    padding-block: 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .1rem 1.25rem;
+    font-size: .94rem;
+    line-height: 1.5;
+    padding-block: .36rem;
 }
-
 .news-item time {
     color: var(--muted);
     font-variant-numeric: tabular-nums;
-    font-size: .9rem;
-    font-weight: 700;
-    padding-top: .08rem;
+    font-size: .875rem;
+    white-space: nowrap;
 }
-
-.news-item + .news-item, .news-list details { border-top: 1px solid var(--line); }
-.news-list summary { color: var(--accent); font-weight: 700; padding: .75rem 0; }
-.news-list summary:hover { text-decoration: underline; }
+.news-item strong { font-weight: 700; }
+.news-item strong:lang(zh) { font-weight: 500; }
 
 #navbar-output { gap: .3rem; }
 #navbar-output a { display: flex; align-items: center; min-height: 44px; }
@@ -237,7 +267,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 36rem) {
-    .news-item { grid-template-columns: minmax(0, 1fr); }
+    .news-item { grid-template-columns: minmax(0, 1fr); padding-block: .5rem; }
+    .news-item time { grid-row: 1; font-size: .81rem; }
     #navbar-output a {
         flex: 1;
         font-size: .925rem;
@@ -248,30 +279,57 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     }
 }
 
-.research-output h3 { font-size: clamp(1.06rem, 2vw, 1.2rem); }
-.research-figure { display: block; cursor: zoom-in; }
-.research-figure:hover { outline: 2px solid var(--accent); }
-.research-output-cover {
-    display: block;
-    width: 100%;
-    height: 9rem;
-    object-fit: contain;
-    background: #fff;
+.research-output {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space);
+    padding: 1rem var(--space);
+    align-items: center;
 }
-
-.research-output-links a { font-weight: 700; margin-right: .4rem; }
-.research-output-links i { font-size: .8em; }
-.badge-publication {
-    white-space: normal;
-    background: #e1f1ea;
-    color: #175942;
-    font-size: .9em;
+.research-output.with-figure { grid-template-columns: clamp(9rem, 17vw, 15.5rem) minmax(0, 1fr); }
+.research-output h3 {
+    margin: 0 0 .36rem;
+    font-size: clamp(1.05rem, 1.32vw, 1.19rem);
     line-height: 1.35;
 }
-
-@media (max-width: 47.99rem) {
-    .research-output-cover { height: 8rem; }
-    .research-output .col-md-3 { padding-bottom: 0 !important; }
+.research-output h3:lang(zh) {
+    font-size: clamp(1rem, 1.18vw, 1.11rem);
+    font-weight: 400;
+    line-height: 1.55;
+}
+.research-copy p { margin: .15rem 0; font-size: .94rem; line-height: 1.5; }
+.research-author { display: inline-block; max-width: 100%; }
+.research-authors strong { font-weight: 700; color: #122c40; }
+.research-authors sup { font-size: .82em; color: var(--accent); }
+.research-venue { color: var(--muted); }
+.research-venue strong { color: var(--ink); font-weight: 700; font-style: italic; }
+.research-venue strong:lang(zh) { font-size: .965em; }
+.research-figure { display: block; cursor: zoom-in; }
+.research-figure:hover { outline: 2px solid var(--accent); }
+.research-output-cover { display: block; width: 100%; height: 8rem; object-fit: contain; }
+.research-output-links { display: flex; align-items: center; gap: .35rem .42rem; flex-wrap: wrap; margin-top: .2rem; }
+.research-output-links a { font-size: .875rem; font-weight: 700; padding-inline: .4rem; min-height: 36px; }
+.research-output-links a i { font-size: .78em; }
+.journal-tag {
+    display: inline-flex;
+    align-items: center;
+    color: #175942;
+    background: #e7f4ee;
+    border-radius: .32rem;
+    padding: .2rem .5rem;
+    font-size: .815rem;
+    font-weight: 700;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+.journal-tag:lang(zh) { font-weight: 400; }
+@media (pointer: coarse) { .research-output-links a { min-height: 44px; } }
+@media (max-width: 57.99rem) {
+    .home-layout .research-output.with-figure { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+}
+@media (max-width: 39.99rem) {
+    .research-output.with-figure { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    .research-output-cover { height: 7rem; }
 }
 
 .card {

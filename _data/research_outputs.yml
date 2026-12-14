@@ -9,6 +9,7 @@ published:
     DOI: "https://doi.org/10.1108/IJOPM-05-2026-0755"
 
 - title: "围绕创新链布局产业链的学术创业路径及机制——基于量子技术企业的多案例研究"
+  lang: zh-Hans
   authors: "刘志迎，孙慧杰*，张晓凤，徐毅 (* corresponding author)"
   venue: "管理案例研究与评论"
   year: "2026"
@@ -39,6 +40,7 @@ published:
     Paper: "https://doi.org/10.1109/TEM.2026.3680309"
 
 - title: "面向未来产业的技术预测分析——理论、方法与实践路径"
+  lang: zh-Hans
   authors: "刘志迎，孙慧杰* (* corresponding author)"
   venue: "技术经济"
   year: "2026"
@@ -51,6 +53,7 @@ published:
     Paper: "https://doi.org/10.12404/j.issn.1002-980X.J26062610"
 
 - title: "动态能力视角下企业工艺创新路径——华恒生物的探索性案例研究"
+  lang: zh-Hans
   authors: "刘志迎，赵蕊，孙慧杰"
   venue: "管理学报"
   year: "2026"
@@ -63,6 +66,7 @@ published:
     Paper: "https://doi.org/10.3969/j.issn.1672-884x.2026.01.002"
 
 - title: "关键核心技术识别：流程框架构建与未来研究展望"
+  lang: zh-Hans
   authors: "刘志迎，蔡志国，孙慧杰"
   venue: "华东经济管理"
   year: "2025"
@@ -76,6 +80,7 @@ published:
 
 policy_reports:
 - title: "合肥打造全域场景创新之城研究"
+  lang: zh-Hans
   authors: "刘志迎，孙慧杰，刘瑞超，杨鹏程，张红梅"
   venue: "安徽社会发展报告"
   year: "2024"

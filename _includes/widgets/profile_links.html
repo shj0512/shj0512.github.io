@@ -1,0 +1,43 @@
+{% assign person = site.data.profile %}
+<div class="profile-links{% if include.labels %} profile-links-full{% endif %}">
+    {% if person.gscholar %}
+    {% if person.gscholar contains 'scholar.google' %}
+        {% assign scholar = person.gscholar %}
+    {% else %}
+        {% assign scholar = 'https://scholar.google.com/citations?user=' | append: person.gscholar %}
+    {% endif %}
+    <a target="_blank" rel="noopener noreferrer" href="{{ scholar | escape }}" aria-label="Google Scholar" title="Google Scholar">
+        <i class="fab fa-google-scholar" aria-hidden="true"></i>{% if include.labels %} Google Scholar{% endif %}
+    </a>
+    {% endif %}
+    {% if person.cnki %}
+    <a target="_blank" rel="noopener noreferrer" href="{{ person.cnki | escape }}" aria-label="CNKI" title="CNKI">
+        <img src="{{ '/assets/images/icons/cnki.png' | relative_url }}" class="profile-cnki-icon" alt="">{% if include.labels %} CNKI{% endif %}
+    </a>
+    {% endif %}
+    {% if person.github %}
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/{{ person.github | escape }}" aria-label="GitHub" title="GitHub">
+        <i class="fab fa-github" aria-hidden="true"></i>{% if include.labels %} GitHub{% endif %}
+    </a>
+    {% endif %}
+    {% if person.wechat_qrcode %}
+    <a href="{{ person.wechat_qrcode | relative_url }}" aria-label="WeChat" title="{{ person.wechat_prompt | default: 'WeChat' | escape }}">
+        <i class="fab fa-weixin" aria-hidden="true"></i>{% if include.labels %} WeChat{% endif %}
+    </a>
+    {% endif %}
+    {% if person.twitter %}
+    <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/{{ person.twitter | escape }}" aria-label="Twitter" title="Twitter">
+        <i class="fab fa-twitter" aria-hidden="true"></i>{% if include.labels %} Twitter{% endif %}
+    </a>
+    {% endif %}
+    {% if person.linkedin %}
+    <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/{{ person.linkedin | escape }}" aria-label="LinkedIn" title="LinkedIn">
+        <i class="fab fa-linkedin" aria-hidden="true"></i>{% if include.labels %} LinkedIn{% endif %}
+    </a>
+    {% endif %}
+    {% if person.orcid %}
+    <a target="_blank" rel="noopener noreferrer" href="https://orcid.org/{{ person.orcid | escape }}" aria-label="ORCID" title="ORCID">
+        <i class="fab fa-orcid" aria-hidden="true"></i>{% if include.labels %} ORCID{% endif %}
+    </a>
+    {% endif %}
+</div>

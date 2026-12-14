@@ -1,43 +1,39 @@
 ---
 layout: default
-title : Publications
+title: Publications
 navbar_title: Publications
 body_attr: >-
   data-spy="scroll" data-target="#navbar-output" data-offset="100"
 ---
 
-<div class="row">
-    <div class="col-12 col-lg-10">
-        <section id="published-papers" class="pt-2">
+<h1 class="sr-only">Publications</h1>
+<div class="publication-layout">
+    <nav id="navbar-output" class="nav" aria-label="Publication sections">
+        <a class="nav-link" href="#published-papers">Published Papers</a>
+        <a class="nav-link" href="#policy-reports">Policy Report</a>
+        <a class="nav-link" href="#working-papers">Working Papers</a>
+    </nav>
+    <div>
+        <section id="published-papers" tabindex="-1">
             {% include widgets/research_output_list.html
                 outputs=site.data.research_outputs.published
                 title="Published Papers"
                 icon="fas fa-book-open"
                 limit=100 %}
         </section>
-
-        <section id="policy-reports" class="pt-2">
+        <section id="policy-reports" tabindex="-1">
             {% include widgets/research_output_list.html
                 outputs=site.data.research_outputs.policy_reports
                 title="Policy Report"
                 icon="fas fa-file-alt"
                 limit=100 %}
         </section>
-
-        <section id="working-papers" class="pt-2">
+        <section id="working-papers" tabindex="-1">
             {% include widgets/research_output_list.html
                 outputs=site.data.research_outputs.working_papers
                 title="Working Papers"
                 icon="fas fa-pen-nib"
                 limit=100 %}
         </section>
-    </div>
-
-    <div class="col-2 d-none d-lg-block">
-        <div id="navbar-output" class="nav nav-pills flex-column sticky-top" style="top: 80px">
-            <a class="nav-link d-block" href="#published-papers">Published Papers</a>
-            <a class="nav-link d-block" href="#policy-reports">Policy Report</a>
-            <a class="nav-link d-block" href="#working-papers">Working Papers</a>
-        </div>
     </div>
 </div>
